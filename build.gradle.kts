@@ -1,15 +1,6 @@
-import org.jreleaser.model.Active
-
 buildscript {
     repositories {
         mavenCentral()
-    }
-    configurations.all {
-        resolutionStrategy {
-            // JGit 7.x removed GpgObjectSigner which JReleaser 1.24.0 still depends on
-            // Fix https://github.com/jreleaser/jreleaser/issues/1643
-            force("org.eclipse.jgit:org.eclipse.jgit:6.10.0.202406032230-r")
-        }
     }
     dependencyLocking {
         lockAllConfigurations()
@@ -21,7 +12,6 @@ plugins {
     jacoco
     `maven-publish`
     signing
-    id("org.jreleaser") version "latest.release"
     id("com.diffplug.spotless") version "latest.release"
 }
 
@@ -144,33 +134,9 @@ publishing {
             }
         }
     }
-    repositories {
-        maven {
-            name = "staging"
-            url = uri(layout.buildDirectory.dir("staging-deploy"))
-        }
-    }
 }
 
 signing {
     useGpgCmd()
     sign(publishing.publications["mavenJava"])
-}
-
-jreleaser {
-    signing {
-        active = Active.NEVER
-    }
-    deploy {
-        maven {
-            mavenCentral {
-                create("sonatype") {
-                    active = Active.RELEASE
-                    sign = false
-                    url = "https://central.sonatype.com/api/v1/publisher"
-                    stagingRepository("build/staging-deploy")
-                }
-            }
-        }
-    }
 }
