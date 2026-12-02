@@ -45,6 +45,14 @@ tasks.withType<JavaCompile> {
     options.compilerArgs.addAll(listOf("-Xlint:all", "-Werror"))
 }
 
+tasks.javadoc {
+    (options as StandardJavadocDocletOptions).apply {
+        addBooleanOption("Xdoclint:all", true)
+        addBooleanOption("Werror", true)
+        links("https://docs.oracle.com/en/java/javase/21/docs/api/")
+    }
+}
+
 tasks.test {
     useJUnitPlatform()
     maxHeapSize = "256m"
