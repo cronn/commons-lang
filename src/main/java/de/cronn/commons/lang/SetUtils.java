@@ -16,6 +16,8 @@ public final class SetUtils {
    * <p>Unlike {@link java.util.Set#of(Object[])}, the returned set preserves insertion order and is
    * mutable.
    *
+   * {@snippet file="de/cronn/commons/lang/JavadocExamplesTest.java" region="orderedSet"}
+   *
    * @param <E> the element type
    * @param elements the elements to include
    * @return a mutable sequenced set containing the given elements in encounter order

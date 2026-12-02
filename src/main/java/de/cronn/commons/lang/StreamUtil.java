@@ -33,6 +33,8 @@ public final class StreamUtil {
    * Drop-in replacement for {@link Collectors#toUnmodifiableSet()} that guarantees a
    * stable/deterministic insertion order.
    *
+   * {@snippet file="de/cronn/commons/lang/JavadocExamplesTest.java" region="toLinkedHashSet"}
+   *
    * @param <T> the stream element type
    * @return a collector that accumulates elements into a sequenced set preserving encounter order
    */
@@ -57,6 +59,8 @@ public final class StreamUtil {
    * deterministic order of the map.
    *
    * <p>The resulting map preserves the encounter order of the first occurrence of each key.
+   *
+   * {@snippet file="de/cronn/commons/lang/JavadocExamplesTest.java" region="groupingBy"}
    *
    * @param <T> the stream element type
    * @param <K> the key type
@@ -88,6 +92,8 @@ public final class StreamUtil {
   /**
    * Collector that maps each element to a key-value pair using the given mapper functions. Throws
    * {@link IllegalArgumentException} on duplicate keys.
+   *
+   * {@snippet file="de/cronn/commons/lang/JavadocExamplesTest.java" region="toLinkedHashMap"}
    *
    * @param <T> the stream element type
    * @param <K> the key type
@@ -168,6 +174,9 @@ public final class StreamUtil {
    * {@link Optional}. Returns {@link Optional#empty()} for an empty stream. Throws {@link
    * IllegalStateException} if more than one element is present.
    *
+   * {@snippet
+   *  file="de/cronn/commons/lang/JavadocExamplesTest.java" region="toSingleOptionalElement"}
+   *
    * @param <T> the stream element type
    * @return a collector that returns an {@link Optional} of the single element, if any
    * @see #toSingleOptionalElement(ExceptionSupplier)
@@ -206,6 +215,8 @@ public final class StreamUtil {
   /**
    * Collector that expects the stream to contain exactly one element and returns it directly.
    * Throws {@link IllegalStateException} if the stream is empty or contains more than one element.
+   *
+   * {@snippet file="de/cronn/commons/lang/JavadocExamplesTest.java" region="toSingleElement"}
    *
    * @param <T> the stream element type
    * @return a collector that returns the single element
@@ -267,6 +278,8 @@ public final class StreamUtil {
    *
    * <p>Supports {@code null} elements.
    *
+   * {@snippet file="de/cronn/commons/lang/JavadocExamplesTest.java" region="hasDuplicates"}
+   *
    * @param <T> the stream element type
    * @param entries the stream to check; must not be used after this call
    * @return {@code true} if a duplicate element was found, {@code false} otherwise
@@ -305,9 +318,7 @@ public final class StreamUtil {
    *
    * <p>Intended to be used as a {@link java.util.stream.Stream#filter(Predicate)} argument:
    *
-   * <pre>{@code
-   * stream.filter(StreamUtil.distinctByKey(MyObject::getName))
-   * }</pre>
+   * {@snippet file="de/cronn/commons/lang/JavadocExamplesTest.java" region="distinctByKey"}
    *
    * <p><b>Note:</b> The predicate is thread-safe and can be used with parallel streams. {@code
    * null} keys are not supported.

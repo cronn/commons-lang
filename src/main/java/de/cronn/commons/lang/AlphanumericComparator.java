@@ -19,6 +19,8 @@ import java.util.Locale;
  * #isBefore(String, String)}, {@link #isAfter(String, String)}, and {@link #isAfterOrEqual(String,
  * String)}.
  *
+ * {@snippet file="de/cronn/commons/lang/JavadocExamplesTest.java" region="alphanumericComparator"}
+ *
  * @see <a href="http://www.davekoelle.com/alphanum.html">Alphanum Algorithm</a>
  */
 // This implementation is based on https://github.com/benjaminsaff/alphanumeric-comparator-java
