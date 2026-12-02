@@ -21,6 +21,10 @@ import java.util.stream.Collector;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
+/**
+ * Additional {@link Collector}s and stream helpers for deterministic ordering, single-element
+ * extraction, duplicate detection and de-duplication by key.
+ */
 public final class StreamUtil {
 
   private StreamUtil() {}
@@ -29,6 +33,7 @@ public final class StreamUtil {
    * Drop-in replacement for {@link Collectors#toUnmodifiableSet()} that guarantees a
    * stable/deterministic insertion order.
    *
+   * @param <T> the stream element type
    * @return a collector that accumulates elements into a sequenced set preserving encounter order
    */
   public static <T> Collector<T, ?, SequencedSet<T>> toLinkedHashSet() {
@@ -40,6 +45,7 @@ public final class StreamUtil {
    *
    * <p>Use this when you need to mutate the resulting list after collection.
    *
+   * @param <T> the stream element type
    * @return a collector that accumulates elements into a modifiable list
    */
   public static <T> Collector<T, ?, List<T>> toModifiableList() {
@@ -52,6 +58,8 @@ public final class StreamUtil {
    *
    * <p>The resulting map preserves the encounter order of the first occurrence of each key.
    *
+   * @param <T> the stream element type
+   * @param <K> the key type
    * @param classifier function mapping elements to keys
    * @return a collector that groups elements into an ordered sequenced map
    */
@@ -64,6 +72,8 @@ public final class StreamUtil {
    * Collector that maps each element to itself, keyed by the given key extractor. Throws {@link
    * IllegalArgumentException} on duplicate keys.
    *
+   * @param <T> the stream element type
+   * @param <K> the key type
    * @param keyMapper function producing the map key for each element
    * @return a collector that accumulates elements into an ordered sequenced map
    * @see #toLinkedHashMap(Function, Function)
@@ -79,6 +89,9 @@ public final class StreamUtil {
    * Collector that maps each element to a key-value pair using the given mapper functions. Throws
    * {@link IllegalArgumentException} on duplicate keys.
    *
+   * @param <T> the stream element type
+   * @param <K> the key type
+   * @param <V> the value type
    * @param keyMapper function producing the map key for each element
    * @param valueMapper function producing the map value for each element
    * @return a collector that accumulates elements into an ordered sequenced map
@@ -102,6 +115,9 @@ public final class StreamUtil {
    * duplicate key is encountered, the given {@code exceptionSupplier} is called to produce the
    * exception to throw.
    *
+   * @param <T> the stream element type
+   * @param <K> the key type
+   * @param <V> the value type
    * @param keyMapper function producing the map key for each element
    * @param valueMapper function producing the map value for each element
    * @param exceptionSupplier called with the duplicate key and both conflicting values to produce
@@ -138,6 +154,12 @@ public final class StreamUtil {
    */
   @FunctionalInterface
   public interface ExceptionSupplier<T> {
+    /**
+     * Produces the exception to throw.
+     *
+     * @param foundElements all elements collected from the stream, in encounter order
+     * @return the exception to throw; must not be {@code null}
+     */
     RuntimeException get(List<T> foundElements);
   }
 
@@ -146,6 +168,7 @@ public final class StreamUtil {
    * {@link Optional}. Returns {@link Optional#empty()} for an empty stream. Throws {@link
    * IllegalStateException} if more than one element is present.
    *
+   * @param <T> the stream element type
    * @return a collector that returns an {@link Optional} of the single element, if any
    * @see #toSingleOptionalElement(ExceptionSupplier)
    */
@@ -160,6 +183,7 @@ public final class StreamUtil {
    * {@link Optional}. Returns {@link Optional#empty()} for an empty stream. If more than one
    * element is present, the given {@code exceptionSupplier} is called to produce the exception.
    *
+   * @param <T> the stream element type
    * @param exceptionSupplier called with all collected elements when more than one is found
    * @return a collector that returns an {@link Optional} of the single element, if any
    */
@@ -183,6 +207,7 @@ public final class StreamUtil {
    * Collector that expects the stream to contain exactly one element and returns it directly.
    * Throws {@link IllegalStateException} if the stream is empty or contains more than one element.
    *
+   * @param <T> the stream element type
    * @return a collector that returns the single element
    * @see #toSingleElement(ExceptionSupplier)
    * @see #toSingleElement(Supplier)
@@ -196,6 +221,7 @@ public final class StreamUtil {
    * the stream is empty or contains more than one element, the given {@code exceptionSupplier} is
    * called to produce the exception.
    *
+   * @param <T> the stream element type
    * @param exceptionSupplier called when the element count is not exactly one
    * @return a collector that returns the single element
    * @see #toSingleElement(ExceptionSupplier)
@@ -210,7 +236,9 @@ public final class StreamUtil {
    * the stream is empty or contains more than one element, the given {@code exceptionSupplier} is
    * called with all collected elements to produce the exception.
    *
-   * @param exceptionSupplier called with all collected elements when the count is not exactly one
+   * @param <T> the stream element type
+   * @param exceptionSupplier called with all collected elements when the count is not exactly one;
+   *     if {@code null}, an {@link IllegalStateException} is thrown instead
    * @return a collector that returns the single element
    */
   public static <T> Collector<T, ?, T> toSingleElement(ExceptionSupplier<T> exceptionSupplier) {
@@ -239,6 +267,7 @@ public final class StreamUtil {
    *
    * <p>Supports {@code null} elements.
    *
+   * @param <T> the stream element type
    * @param entries the stream to check; must not be used after this call
    * @return {@code true} if a duplicate element was found, {@code false} otherwise
    * @see #hasDuplicates(Stream, Comparator)
@@ -259,6 +288,7 @@ public final class StreamUtil {
    * <p>This is a short-circuiting terminal operation: the stream is consumed only until the first
    * duplicate is found.
    *
+   * @param <T> the stream element type
    * @param entries the stream to check; must not be used after this call
    * @param comparator the comparator used to determine equality between elements
    * @return {@code true} if a duplicate element was found, {@code false} otherwise
@@ -282,6 +312,8 @@ public final class StreamUtil {
    * <p><b>Note:</b> The predicate is thread-safe and can be used with parallel streams. {@code
    * null} keys are not supported.
    *
+   * @param <T> the stream element type
+   * @param <K> the key type
    * @param keyExtractor function that produces the key used for deduplication
    * @return a predicate that returns {@code true} only for the first element with each key
    * @see #distinctByKey(Function, Consumer)
@@ -302,6 +334,8 @@ public final class StreamUtil {
    * <p><b>Note:</b> The predicate is thread-safe and can be used with parallel streams. {@code
    * null} keys are not supported.
    *
+   * @param <T> the stream element type
+   * @param <K> the key type
    * @param keyExtractor function that produces the key used for deduplication
    * @param duplicates consumer called with each element that is a duplicate
    * @return a predicate that returns {@code true} only for the first element with each key
@@ -334,6 +368,7 @@ public final class StreamUtil {
      * @param key the duplicate key
      * @param newValue the value of the element that triggered the conflict
      * @param existingValue the value already stored under {@code key}
+     * @return the exception to throw; must not be {@code null}
      */
     RuntimeException get(K key, V newValue, V existingValue);
   }

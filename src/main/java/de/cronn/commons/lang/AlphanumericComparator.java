@@ -32,7 +32,11 @@ public final class AlphanumericComparator implements Comparator<String> {
 
   private AlphanumericComparator() {}
 
-  /** Returns the singleton instance. */
+  /**
+   * Returns the singleton instance.
+   *
+   * @return the shared, stateless-in-effect comparator instance
+   */
   public static AlphanumericComparator getInstance() {
     return INSTANCE;
   }
@@ -100,17 +104,35 @@ public final class AlphanumericComparator implements Comparator<String> {
     return collator.compare(s1, s2);
   }
 
-  /** Returns {@code true} if {@code string} sorts before {@code stringToCompareWith}. */
+  /**
+   * Returns {@code true} if {@code string} sorts before {@code stringToCompareWith}.
+   *
+   * @param string the string to test; may be {@code null}, which sorts first
+   * @param stringToCompareWith the reference string; may be {@code null}
+   * @return {@code true} if {@code string} is strictly less than {@code stringToCompareWith}
+   */
   public static boolean isBefore(String string, String stringToCompareWith) {
     return getInstance().compare(string, stringToCompareWith) < 0;
   }
 
-  /** Returns {@code true} if {@code string} sorts after or equal to {@code stringToCompareWith}. */
+  /**
+   * Returns {@code true} if {@code string} sorts after or equal to {@code stringToCompareWith}.
+   *
+   * @param string the string to test; may be {@code null}, which sorts first
+   * @param stringToCompareWith the reference string; may be {@code null}
+   * @return {@code true} unless {@code string} is strictly less than {@code stringToCompareWith}
+   */
   public static boolean isAfterOrEqual(String string, String stringToCompareWith) {
     return !isBefore(string, stringToCompareWith);
   }
 
-  /** Returns {@code true} if {@code string} sorts after {@code stringToCompareWith}. */
+  /**
+   * Returns {@code true} if {@code string} sorts after {@code stringToCompareWith}.
+   *
+   * @param string the string to test; may be {@code null}, which sorts first
+   * @param stringToCompareWith the reference string; may be {@code null}
+   * @return {@code true} if {@code string} is strictly greater than {@code stringToCompareWith}
+   */
   public static boolean isAfter(String string, String stringToCompareWith) {
     return getInstance().compare(string, stringToCompareWith) > 0;
   }

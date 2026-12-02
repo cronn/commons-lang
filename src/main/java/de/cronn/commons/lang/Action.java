@@ -13,12 +13,18 @@ import java.util.function.Supplier;
 @FunctionalInterface
 public interface Action {
 
-  /** Executes this action. */
+  /**
+   * Executes this action.
+   *
+   * @throws Exception if the action fails; any exception type is permitted
+   */
   void execute() throws Exception;
 
   /**
    * Adapts this action to a {@link Supplier}{@code <Void>}. Checked exceptions thrown by {@link
-   * #execute()} are wrapped in a {@link RuntimeException}.
+   * #execute()} are wrapped in a {@link RuntimeException}; unchecked exceptions propagate as is.
+   *
+   * @return a supplier that runs this action and always returns {@code null}
    */
   default Supplier<Void> toSupplier() {
     return () -> {
@@ -35,6 +41,8 @@ public interface Action {
 
   /**
    * Adapts this action to a {@link Callable}{@code <Void>}. Checked exceptions propagate unchanged.
+   *
+   * @return a callable that runs this action and always returns {@code null}
    */
   default Callable<Void> toCallable() {
     return () -> {
