@@ -16,7 +16,7 @@ plugins {
 }
 
 group = "de.cronn"
-version = "1.7"
+version = "1.8-SNAPSHOT"
 
 java {
     toolchain {
