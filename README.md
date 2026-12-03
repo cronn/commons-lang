@@ -21,7 +21,7 @@ environments, even when order is not required for correctness.
 
 **Gradle (Kotlin DSL)**
 ```kotlin
-implementation("de.cronn:commons-lang:1.6")
+implementation("de.cronn:commons-lang:1.7")
 ```
 
 **Maven**
@@ -29,7 +29,7 @@ implementation("de.cronn:commons-lang:1.6")
 <dependency>
     <groupId>de.cronn</groupId>
     <artifactId>commons-lang</artifactId>
-    <version>1.6</version>
+    <version>1.7</version>
 </dependency>
 ```
 
